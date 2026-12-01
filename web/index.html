@@ -147,8 +147,8 @@ p{margin:0}
 .hero-cards svg:nth-child(3){transform:rotate(5deg)}
 .hero-cards svg:nth-child(4){transform:rotate(15deg) translateY(6px)}
 .hero h2{font-size:1.5rem}
-.setup-grid{display:grid;gap:0 22px}
-@media (min-width:900px){.setup-grid{grid-template-columns:1fr 1fr}}
+.setup-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 22px}
+@media (min-width:900px){.setup-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .prow{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:10px;border:3px solid var(--ink);border-radius:var(--r-md);background:var(--pl)}
 .swatch{flex:none;width:48px;height:48px;border-radius:16px;border:var(--b) solid var(--ink);background:var(--pc);color:var(--pi);font:inherit;font-weight:900;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .34s var(--spring),box-shadow .34s var(--spring)}
 .swatch:active{transform:translateY(4px);box-shadow:none}
@@ -158,9 +158,10 @@ p{margin:0}
 .pal.sel{outline:4px solid var(--ink);outline-offset:3px}
 .pal:active{transform:translateY(4px)}
 .seq-preview{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;margin-top:8px}
-.suit-picks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.suit-pick{flex-direction:column;padding:8px 4px;gap:4px;font-size:.78rem;min-height:auto}
-.suit-pick svg{width:44px;height:62px}
+.suit-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.suit-pick{flex-direction:column;padding:8px 2px;gap:4px;font-size:.78rem;min-height:auto;min-width:0}
+.suit-pick svg{width:min(44px,100%);height:auto;aspect-ratio:120/168}
+.suit-pick span{max-width:100%;overflow-wrap:anywhere;line-height:1.1}
 .suit-pick.sel{--bg:#FFD23F}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{--bg:var(--pl)}
@@ -168,11 +169,12 @@ p{margin:0}
 .chip .dot{width:14px;height:14px;border-radius:50%;background:var(--pc);border:2px solid var(--ink)}
 
 /* ---------- game layout ---------- */
-.game-grid{display:grid;gap:0 24px}
+.game-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
 @media (min-width:1000px){.game-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}.game-grid .board{order:2;position:sticky;top:12px}.game-grid .round{order:1}}
 
 /* leaderboard */
-.ranks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ranks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ranks > *{min-width:0}
 .rank-row{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border:3px solid var(--ink);border-radius:var(--r-md);background:var(--pl);box-shadow:0 4px 0 var(--ink)}
 .rank-row.r1{background:linear-gradient(90deg,#FFF3B8,var(--pl))}
 .medal{width:40px;height:36px;flex:none;display:grid;place-items:center}
@@ -189,7 +191,7 @@ p{margin:0}
 
 /* round panel */
 .round{background:#FFFDF7}
-.round-top{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.round-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .stat{border:3px solid var(--ink);border-radius:var(--r-md);padding:10px 14px;background:#F4F0FB}
 .stat b{font-size:2.3rem;line-height:1;font-weight:900}
 .stat .sub{font-weight:800;color:var(--muted);font-size:.85rem}
@@ -201,11 +203,13 @@ p{margin:0}
 @keyframes deal{0%{transform:rotate(-18deg) translateY(-30px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
 .rang-info{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .rang-info .hindi{font-size:2rem;line-height:1.1}
-.rang-info .en{font-weight:900;font-size:1.05rem}
+.rang-info .en{font-weight:900;font-size:1.15rem;line-height:1.1}
+.rang-info .en-sub{font-weight:800;color:var(--muted);margin-top:-2px}
 .rang-info .next-rang{font-size:.82rem;font-weight:800;color:var(--muted)}
 .meta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 14px}
-.dealer-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:3px solid var(--ink);border-radius:999px;background:var(--pl);font-weight:800}
-.dealer-chip .avatar{width:32px;height:32px;border-radius:50%}
+.dealer-chip{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;white-space:nowrap;padding:6px 14px 6px 6px;border:3px solid var(--ink);border-radius:999px;background:var(--pl);font-weight:800}
+.dealer-chip b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dealer-chip .avatar{flex:none;width:32px;height:32px;border-radius:50%}
 .timer{display:inline-flex;align-items:center;gap:8px;padding:6px;border:3px solid var(--ink);border-radius:999px;background:#fff}
 .timer .t{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.3rem;min-width:70px;text-align:center}
 .timer .t.paused{color:var(--muted)}
@@ -213,7 +217,7 @@ p{margin:0}
 .timer .btn:active{transform:translateY(4px)}
 .timer svg{width:22px;height:22px}
 .phases{display:flex;gap:8px;margin-bottom:14px}
-.ph{flex:1;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:var(--r-sm);font-weight:900;background:#fff;color:var(--muted);font-size:.9rem}
+.ph{flex:1;min-width:0;text-align:center;padding:8px;border:3px solid var(--ink);border-radius:var(--r-sm);font-weight:900;background:#fff;color:var(--muted);font-size:.9rem}
 .ph.on{background:#FFD23F;color:var(--ink)}
 .ph.done{background:var(--okl);color:var(--ink)}
 
@@ -236,7 +240,9 @@ p{margin:0}
 .bid-sum{margin:16px 0 0;padding:12px 14px;border:3px solid var(--ink);border-radius:var(--r-md);font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff}
 .bid-sum b{font-size:1.2rem}
 .bid-sum.over{background:#FFE1B3}.bid-sum.under{background:#DCEEFF}.bid-sum.equal{background:#FFF0C2}
-.mf{display:flex;gap:8px;flex:none}
+.mf{display:flex;gap:8px;flex:1 1 100%}
+.mf .tog{flex:1}
+.ptile.scored{flex-wrap:wrap}
 .tog{min-height:50px;padding:6px 12px;font-size:.95rem;border-radius:16px}
 .tog.made.sel{--bg:#3DDC97}.tog.failed.sel{--bg:#FF6B6B}
 .tog .tk{font-size:1.2rem}
@@ -250,7 +256,7 @@ p{margin:0}
 .finished svg.crown-big{width:96px;height:80px}
 
 /* action row */
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin:0 0 26px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:0 0 26px}
 @media (min-width:820px){.actions{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}}
 .actions .btn{padding:10px 12px}
 .share-img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:var(--r-md);background:#fff}
@@ -285,7 +291,7 @@ table.sc{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
 .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .modal h3{margin:18px 0 8px}
 .export-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:#F4F0FB;border:3px solid var(--ink);border-radius:var(--r-md);padding:12px;max-height:44vh;overflow:auto;margin:0}
-.suit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.suit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (min-width:520px){.suit-grid{grid-template-columns:repeat(4,1fr)}}
 .suit-grid .btn{flex-direction:column;padding:10px 6px;gap:6px;min-height:auto}
 .suit-grid .btn svg{width:72px;height:100px}
@@ -310,7 +316,7 @@ table.sc{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
 .pod-block{width:100%;border:var(--b) solid var(--ink);border-bottom-width:var(--b);border-radius:20px 20px 10px 10px;background:var(--pc);color:var(--pi);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;box-shadow:0 6px 0 var(--ink);font-size:1.3rem}
 .pod-block svg{width:42px;height:38px}
 .pod.p1 .pod-block{height:150px}.pod.p2 .pod-block{height:112px}.pod.p3 .pod-block{height:86px}
-.go-rest{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;position:relative;z-index:1}
+.go-rest{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;position:relative;z-index:1}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:var(--r-xl)}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;border:2px solid var(--ink);border-radius:4px;animation:fall linear infinite}
 @keyframes fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(720px) rotate(540deg)}}
@@ -324,7 +330,38 @@ table.sc{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,140px);z-index:80;background:var(--ink);color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .45s var(--spring);max-width:calc(100vw - 32px);text-align:center}
 #toast.show{transform:translate(-50%,0)}
 
+/* Any grid or flex child may shrink below its content; text wraps instead of pushing the page wider. */
+.setup-grid > *, .game-grid > *, .tiles > *, .actions > *, .round-top > *, .stepper-row > .lbl, .who, .rname, .brand > div { min-width:0 }
+.btn{max-width:100%}
+.stat .sub{display:block}
 @media (max-width:420px){
+  .wrap,.top{padding-left:12px;padding-right:12px}
+  .panel{padding:14px;border-radius:26px}
+  .rank-row .avatar{display:none}
+  .rank-row{gap:8px}
+  .medal,.medal svg{width:32px;height:30px}
+  .ptotal{font-size:1.3rem}
+  .ptile .order{display:none}
+  /* bidding: name on its own line, stepper across the tile (thumb reach both ends) */
+  .ptile.bidding{flex-wrap:wrap;row-gap:6px}
+  .ptile.bidding .who{flex:1 1 100%}
+  .ptile.bidding .stepper{flex:1 1 100%;justify-content:space-between}
+  .ptile.bidding .sbtn{width:64px}
+  /* dealer and timer pills line up edge to edge */
+  .meta-row > *{flex:1 1 100%}
+  .timer{justify-content:space-between}
+  .ptile .sbtn{width:44px;min-height:44px;font-size:1.5rem}
+  .bignum{min-width:34px;font-size:1.7rem}
+  .ph{font-size:.8rem;padding:8px 4px}
+  .stat{padding:8px 10px}
+  .eyebrow{letter-spacing:.06em}
+  .prow{gap:8px;padding:6px}
+  .swatch{width:42px;height:42px}
+  .btn.mini{width:40px;min-height:40px}
+  .actions .btn{font-size:.92rem}
+  .timer .t{min-width:60px;font-size:1.15rem}
+  .rang{gap:12px;padding:12px}
+
   .brand h1{font-size:1.35rem} .brand svg{width:48px;height:42px}
   .rang .card-big{width:86px;height:120px}
   .rang-info .hindi{font-size:1.6rem}
@@ -795,7 +832,7 @@ function roundPanel(g){
       <div class="rang-info">
         <span class="eyebrow">Rang · Trump</span>
         <h3 class="hindi" lang="hi">${S.hi}</h3>
-        <span class="en">${S.name} · ${S.en} ${S.sym}</span>
+        <span class="en">${S.name}</span><span class="en-sub">${S.en} ${S.sym}</span>
         ${c.suitOverridden ? '<span class="pill warn">Manual override</span>' : ''}
         <span class="next-rang">Next: ${next} cards · ${nextSuit.name}</span>
         <button type="button" class="btn small b-white" data-action="open" data-m="suit" style="margin-top:4px">Change rang</button>
@@ -821,7 +858,7 @@ function bidBlock(g){
   const c = g.current, total = sum(c.bids);
   const tiles = seats(g).map(p => {
     const pl = g.players[p], isD = p === c.dealer, bid = c.bids[p];
-    return `<div class="ptile" style="${pvars(pl)}">
+    return `<div class="ptile bidding" style="${pvars(pl)}">
       <span class="order" aria-hidden="true">${esc(initial(pl, p))}</span>
       <div class="who"><div class="nm">${esc(dn(pl, p))}</div>
         <div class="sub">${isD ? '<span class="tag dealer">Dealer</span>' : ''}</div></div>
@@ -843,7 +880,7 @@ function scoreBlock(g){
   const c = g.current, base = g.config.baseBonus;
   const tiles = seats(g).map(p => {
     const pl = g.players[p], m = c.made[p], bid = c.bids[p];
-    return `<div class="ptile ${m === true ? 'made' : m === false ? 'failed' : ''}" style="${pvars(pl)}">
+    return `<div class="ptile scored ${m === true ? 'made' : m === false ? 'failed' : ''}" style="${pvars(pl)}">
       <div class="who"><div class="nm">${esc(dn(pl, p))}</div><div class="sub"><span class="bidbadge">Bid ${bid}</span>${p === c.dealer ? '<span class="tag dealer">Dealer</span>' : ''}</div></div>
       <span class="preview" aria-live="polite">${m === true ? `+${base + bid}` : m === false ? '+0' : '—'}</span>
       <div class="mf" role="group" aria-label="${esc(dn(pl, p))} result">
@@ -1406,9 +1443,16 @@ document.addEventListener('input', e => {
   const el = e.target;
   if (el.dataset.input !== 'name') return;
   const p = playersOf(el.dataset.ctx).find(x => x.id === el.dataset.id);
-  if (p){ p.name = el.value.slice(0, 16); save(); }
+  if (!p) return;
+  p.name = el.value.slice(0, 16); save();
+  // Update only what shows this name, in place. Re-rendering here would swap
+  // out the next name box the player just tapped and close the phone keyboard.
+  const list = playersOf(el.dataset.ctx), i = list.indexOf(p);
+  const sw = document.querySelector(`.swatch[data-id="${CSS.escape(p.id)}"]`);
+  if (sw) sw.textContent = initial(p, i);
+  const chip = el.dataset.ctx === 'setup' && document.querySelector(`.chip[data-action="first-dealer"][data-p="${i}"]`);
+  if (chip) chip.lastChild.textContent = dn(p, i);
 });
-document.addEventListener('change', e => { if (e.target.dataset.input === 'name' && !ui.modal) render(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && ui.modal){ ACTIONS.close(); render(); }
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.input === 'name') e.target.blur();

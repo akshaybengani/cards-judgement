@@ -3,3 +3,6 @@
 *.csv
 *.jpg
 !docs/**/*.jpg
+node_modules
+test-results
+playwright-report

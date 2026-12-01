@@ -5,3 +5,9 @@ tools/brand
 *.md
 .DS_Store
 .env
+node_modules
+tests
+test-results
+package.json
+package-lock.json
+playwright.config.mjs

@@ -190,6 +190,24 @@ docker build -t cards-judgement .
 docker run --rm -p 8080:8080 --read-only --tmpfs /tmp --cap-drop ALL cards-judgement
 ```
 
+## Tests
+
+A Playwright suite plays a full game at six screen sizes, from a 320px Android
+to an iPad mini, with three tables: four short names, seven 15 letter names,
+and two players. On every screen and pop-up it fails on any sideways scroll,
+anything poking off the edge, or text clipped inside a button.
+
+```bash
+npm install
+npm test              # headless
+npm run test:headed   # watch it play
+SHOTS=1 npm test      # also save every screen to test-results/screens/
+```
+
+It found real bugs the first time it ran: grid columns growing to fit their
+widest child (465px of content on a 360px phone), and name boxes that swapped
+themselves out mid-typing, closing the phone keyboard between players.
+
 ### Regenerating the icons and social image
 
 ```bash

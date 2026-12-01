@@ -1,0 +1,7 @@
+.git
+.github
+docs
+tools/brand
+*.md
+.DS_Store
+.env

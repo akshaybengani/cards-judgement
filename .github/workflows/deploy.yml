@@ -1,0 +1,63 @@
+name: build & deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      # Step `if:` can't read secrets directly, so expose it via job env.
+      PORTAINER_WEBHOOK: ${{ secrets.PORTAINER_WEBHOOK }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-,format=short
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Portainer pulls the new image and redeploys the stack.
+      # Skipped until a PORTAINER_WEBHOOK repository secret exists.
+      - name: Trigger Portainer redeploy
+        if: ${{ env.PORTAINER_WEBHOOK != '' }}
+        run: curl -fsS -X POST "$PORTAINER_WEBHOOK"
+
+      - name: Summary
+        run: |
+          echo "### Built \`${{ steps.meta.outputs.tags }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Rollback: set the image tag to a previous \`sha-*\` and redeploy." >> "$GITHUB_STEP_SUMMARY"

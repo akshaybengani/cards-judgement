@@ -1,0 +1,40 @@
+# Runs on the server. `docker compose pull && docker compose up -d` is the
+# whole deploy, and with the Portainer webhook wired up you don't run even that.
+services:
+  judgement:
+    # Pin to a sha-XXXXXXX tag to roll back; :latest for normal operation.
+    image: ghcr.io/akshaybengani/cards-judgement:latest
+    container_name: cards-judgement
+    restart: unless-stopped
+    # Only the tunnel talks to it. Nothing is published to the LAN or WAN.
+    expose:
+      - "8080"
+    networks: [web]
+    # Hardening: read-only filesystem, no Linux capabilities, no privilege
+    # escalation. nginx only needs somewhere to write its pid and temp files.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 64
+
+  # Cloudflare Tunnel: no open inbound ports, no port forwarding.
+  # If the server already runs a cloudflared container, delete this service,
+  # attach `judgement` to that tunnel's network instead, and point the public
+  # hostname at http://cards-judgement:8080.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cards-judgement-tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Cloudflare Zero Trust > Networks > Tunnels > create > copy the token.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on: [judgement]
+    networks: [web]
+
+networks:
+  web:

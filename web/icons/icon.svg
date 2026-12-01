@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed background so the same art works as a maskable icon. -->
+  <rect width="512" height="512" fill="#FFD23F"/>
+  <g transform="rotate(-13 256 270)">
+    <rect x="132" y="146" width="178" height="250" rx="30" fill="#2B2340"/>
+    <rect x="132" y="132" width="178" height="250" rx="30" fill="#4DA8FF" stroke="#2B2340" stroke-width="14"/>
+    <circle cx="221" cy="257" r="42" fill="#FFD23F" stroke="#2B2340" stroke-width="10"/>
+  </g>
+  <g transform="rotate(9 256 270)">
+    <rect x="206" y="146" width="178" height="250" rx="30" fill="#2B2340"/>
+    <rect x="206" y="132" width="178" height="250" rx="30" fill="#FFFFFF" stroke="#2B2340" stroke-width="14"/>
+    <path transform="translate(235 195) scale(1.2)" fill="#2B2340" d="M50 4 C38 24 8 38 8 60 C8 75 20 83 32 83 C40 83 45 79 47 75 C46 84 42 90 34 96 L66 96 C58 90 54 84 53 75 C55 79 60 83 68 83 C80 83 92 75 92 60 C92 38 62 24 50 4Z"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#FFF6E5;background-image:radial-gradient(#F3E2C6 3px,transparent 3.4px);background-size:34px 34px;
+ font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:#2B2340;display:flex;align-items:center;padding:0 70px;box-sizing:border-box;gap:30px}
+.l{flex:1}
+h1{font-size:112px;line-height:.95;margin:0;font-weight:900;letter-spacing:-1px}
+.sub{font-size:40px;font-weight:900;margin:18px 0 28px;color:#6E6585}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{font-size:28px;font-weight:900;padding:10px 22px;border:5px solid #2B2340;border-radius:999px;box-shadow:0 6px 0 #2B2340}
+.url{margin-top:34px;font-size:30px;font-weight:900}
+.fan{position:relative;width:430px;height:470px;flex:none}
+.fan svg{position:absolute;width:200px;height:280px;filter:drop-shadow(0 10px 0 #2B2340)}
+</style></head><body>
+<div class="l">
+  <h1>Judgement</h1>
+  <div class="sub">Score keeper for Kachufool</div>
+  <div class="chips">
+    <span class="chip" style="background:#FF6B6B">Bids</span>
+    <span class="chip" style="background:#FFD23F">Rang</span>
+    <span class="chip" style="background:#4DA8FF">Timer</span>
+    <span class="chip" style="background:#3DDC97">Leaderboard</span>
+  </div>
+  <div class="url">cards-judgement.akshaybengani.com</div>
+</div>
+<div class="fan" id="fan"></div>
+<script>
+const P={s:'M50 4 C38 24 8 38 8 60 C8 75 20 83 32 83 C40 83 45 79 47 75 C46 84 42 90 34 96 L66 96 C58 90 54 84 53 75 C55 79 60 83 68 83 C80 83 92 75 92 60 C92 38 62 24 50 4Z',
+h:'M50 92 C22 70 5 52 5 32 C5 16 17 6 31 6 C41 6 47 12 50 19 C53 12 59 6 69 6 C83 6 95 16 95 32 C95 52 78 70 50 92Z',
+d:'M50 3 Q66 30 88 50 Q66 70 50 97 Q34 70 12 50 Q34 30 50 3Z'};
+const club='<circle cx="50" cy="27" r="20"/><circle cx="27" cy="57" r="20"/><circle cx="73" cy="57" r="20"/><rect x="38" y="34" width="24" height="28"/><path d="M45 58 Q46 84 33 96 L67 96 Q54 84 55 58Z"/>';
+const cards=[['s','#2B2340',-24,0,60],['d','#E63946',-8,70,20],['h','#E63946',8,140,20],['c','#2B2340',24,210,60]];
+document.getElementById('fan').innerHTML=cards.map(([k,col,rot,x,y])=>`<svg viewBox="0 0 120 168" style="left:${x}px;top:${y+70}px;transform:rotate(${rot}deg)"><rect x="4" y="4" width="112" height="160" rx="18" fill="#fff" stroke="#2B2340" stroke-width="6"/><g transform="translate(24 48) scale(.72)" fill="${col}">${k==='c'?club:`<path d="${P[k]}"/>`}</g><g transform="translate(16 16) scale(.22)" fill="${col}">${k==='c'?club:`<path d="${P[k]}"/>`}</g></svg>`).join('');
+</script></body></html>
